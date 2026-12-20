@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noel ağacı quizi</title>
-<meta name="claude:search" content="Arkadaşlarının seni ne kadar tanıdığını ölçen, Noel ağacı temalı zarif bir quiz. Herkes aynı 20 komik senaryo sorusunu kendi adına cevaplar, linki paylaşır; arkadaşlar doğru bildikçe ağaca altın süsler takılır ve sıralama oluşur. Zümrüt yeşili ve altın tonlarında, telefona göre tasarlanmış bir oyun.">
+<meta name="claude:search" content="Arkadaşlarının seni ne kadar tanıdığını ölçen, Noel ağacı temalı zarif bir quiz. Herkes aynı 20 soruyu (10 klasik, 10 komik senaryo) kendi adına cevaplar, linki paylaşır; arkadaşlar doğru bildikçe ağaca altın süsler takılır ve sıralama oluşur. Zümrüt yeşili ve altın tonlarında, telefona göre tasarlanmış bir oyun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -140,26 +140,26 @@ window.FIREBASE_CONFIG = {
 <script>
 {
 const QUESTIONS = [
- ["Kasada sıra bende, kartım çalışmadı.",["Kızarıp 5 kez denerim","\"Siz geçin\" deyip kaçarım","Annemi ararım","Bankayı arayıp kasada olay çıkarırım"]],
- ["Gece 3'te mutfaktan tuhaf bir ses geldi.",["Terlikle silahlanıp giderim","Yorganı kafama çekerim","Evdekileri uyandırıp öne sürerim","\"Buzdolabıdır\" deyip uyurum"]],
- ["\"Bu adam çok sinir\" mesajını yanlışlıkla o kişiye attım.",["Şehir değiştiririm","\"Hacklendim\" derim","\"Evet, sen\" diye sahiplenirim","\"Şaka şaka 😂\" ile kurtarırım"]],
- ["Asansörde yabancıyla 10 dakika mahsur kaldım.",["Hayat hikâyemi anlatırım","Telefona gömülürüm","Panikle kapıyı yumruklarım","Stand-up şovuna çeviririm"]],
- ["Düğünde halay başı bana verildi.",["Mendili sabaha kadar bırakmam","\"Bilmem\" deyip kaçarım","Ters yöne çekip halayı bozarım","Sadece kameraya oynarım"]],
- ["Arkadaşım çok çirkin bir kıyafet alıp \"Nasıl?\" dedi.",["\"Harika\" diye yalan söylerim","\"Hiç olmamış\" derim","\"Rengi... ilginç\" derim","Aynısından ben de alırım"]],
- ["Toplantıya/sınava 5 dk kala hiç hazırlanmadığımı fark ettim.",["Doğaçlama kralıyım","Hasta numarası","2x hızda YouTube","Çay koyarım, ne olacaksa olsun"]],
- ["Uzaylılar beni dünya lideri seçti. İlk icraatım?",["Pazartesiyi yasaklarım","Herkese bedava döner","Onlarla uzaya kaçarım","Hemen story atarım"]],
- ["Eski sevgilim beni düğününe çağırdı.",["En şık ben olurum","Gitmem","Gider büfeyi talan ederim","Yanıma \"sevgili\" kiralarım"]],
- ["Piyango bana çıktı. İlk kime söylerim?",["Anneme","Kimseye","Gruba çığlıklı ses kaydı","Patronuma istifa mesajı"]],
- ["Şarjım %1, son mesajı kime atarım?",["Anneme","Sevgilime/hoşlandığıma","Gruba \"ölüyorum\"","Yemek siparişi veririm"]],
- ["Hesap ödeme anı geldi.",["Hepsini ben öderim","Kuruşu kuruşuna bölerim","Tam o an tuvalete giderim","\"Sonra atarım\" deyip asla atmam"]],
- ["Karaokede mikrofon bana geldi.",["Arabesk, herkesi ağlatırım","Rap yaparım","Kaçarım","Konser bitmez, mikrofonu bırakmam"]],
- ["Zombi kıyameti başladı, benim rolüm?",["Grubun lideri","İlk 5 dakikada giden","Marketi yağmalayan","Zombilerle anlaşma yapan"]],
- ["Annem telefonumu karıştırıyor.",["Sorun yok, temizim","Atlayıp elinden alırım","\"Anne o şakaydı\" savunması","Şifreyi zaten 7 kez değiştirdim"]],
- ["Doğum günümde sürpriz parti yapıldı.",["Ağlarım","Önceden anlamıştım, şaşırmış rolü yaparım","Utanıp kızarırım","Yüzümü pastaya gömerim"]],
- ["Diyetin ilk günü arkadaşlar lahmacun söyledi.",["\"Bir tane\" deyip 4 yerim","İrade abidesiyim","Diyet yarın başlar","Hayır derim, gece gizlice yerim"]],
- ["Kardeşim/ev arkadaşım son dilim pastamı yemiş.",["Sessiz intikam planlarım","Ev inler","Umursamam","Gruba ifşa ederim"]],
- ["Kayınvalide/sevgilinin ailesiyle ilk yemek.",["Herkesi güldüren benim","Sessiz ve kibar","Gerginlikten bir şey dökerim","Bulaşıkları ben yıkarım, puan toplarım"]],
- ["Yılbaşında saat 00:00'da ben?",["Dilek tutuyorumdur","Sarılacak birini arıyorumdur","Çoktan uyumuşumdur","Havai fişeği çekerken anı kaçırıyorumdur"]]
+ ["En sevdiğim mevsim?", ["Kış", "İlkbahar", "Yaz", "Sonbahar"]],
+ ["Vazgeçemediğim içecek?", ["Türk kahvesi", "Demli çay", "Latte / filtre kahve", "Kola"]],
+ ["Beni en çok ne mutlu eder?", ["Sürpriz bir parti", "Hafta sonu kaçamağı", "El yazısı bir mektup", "Sevdiğim yemeklerle kurulmuş bir sofra"]],
+ ["Hayalimdeki tatil?", ["Ege'de bir koy", "Avrupa şehir turu", "Karadeniz yaylası", "Uzak Doğu macerası"]],
+ ["En çok dinlediğim müzik?", ["Türkçe pop", "Rap", "Arabesk / fantezi", "Yabancı pop-rock"]],
+ ["Beni en iyi anlatan kelime?", ["Sakin", "Enerjik", "Duygusal", "İnatçı"]],
+ ["Günün en sevdiğim saati?", ["Sabah erken", "Öğleden sonra", "Gün batımı", "Gece yarısı"]],
+ ["İzlemeye doyamadığım tür?", ["Komedi", "Gerilim / suç", "Romantik", "Bilim kurgu"]],
+ ["Bir günüm tamamen boş olsa?", ["Öğlene kadar uyurum", "Arkadaşlarla dışarı çıkarım", "Tek başıma uzun bir yürüyüş yaparım", "Evde film maratonu yaparım"]],
+ ["Bir yeteneğim olsa?", ["Enstrüman çalmak", "Her dili konuşmak", "Usta aşçılık", "Profesyonel dans"]],
+ ["Kasada sıra bende, kartım çalışmadı.", ["Kızarıp 5 kez denerim", "Sakin kalır, ürünleri geri verip çıkarım", "\"Siz geçin\" deyip kaçarım", "Annemi ararım"]],
+ ["\"Bu adam çok sinir\" mesajını yanlışlıkla o kişiye attım.", ["Şehir değiştiririm", "\"Hacklendim\" derim", "\"Evet, sen\" diye sahiplenirim", "\"Şaka şaka 😂\" ile kurtarırım"]],
+ ["Gece 3'te mutfaktan tuhaf bir ses geldi.", ["Terlikle silahlanıp giderim", "Yorganı kafama çekerim", "Evdekileri uyandırıp öne sürerim", "\"Buzdolabıdır\" deyip uyurum"]],
+ ["Hesap ödeme anı geldi.", ["Hepsini ben öderim", "Kuruşu kuruşuna bölerim", "Tam o an tuvalete giderim", "\"Sonra atarım\" deyip asla atmam"]],
+ ["Bir arkadaşım gece 3'te \"Acil gel\" dedi.", ["Sormadan çıkarım", "Önce neden diye sorarım", "Uyuyormuş gibi yaparım", "\"Konum at\" derim, gelirken çay alırım"]],
+ ["Piyango bana çıktı. İlk ne yaparım?", ["Aileme söylerim", "Kimseye söylemem", "Hemen istifa ederim", "Dünya turu bileti alırım"]],
+ ["Arkadaşım çok çirkin bir kıyafet alıp \"Nasıl?\" dedi.", ["\"Harika\" diye yalan söylerim", "\"Hiç olmamış\" derim", "\"Rengi... ilginç\" derim", "Aynısından ben de alırım"]],
+ ["Diyetin ilk günü arkadaşlar lahmacun söyledi.", ["\"Bir tane\" deyip 4 yerim", "İrade abidesiyim", "Diyet yarın başlar", "Hayır derim, gece gizlice yerim"]],
+ ["Sevgilimin ailesiyle ilk yemek.", ["Herkesi güldüren benim", "Sessiz ve kibarım", "Gerginlikten bir şey dökerim", "Bulaşıkları yıkayıp puan toplarım"]],
+ ["Yılbaşında saat 00:00'da ben?", ["Dilek tutuyorumdur", "Sarılacak birini arıyorumdur", "Çoktan uyumuşumdur", "Havai fişeği çekerken anı kaçırıyorumdur"]]
 ];
 const NEED = QUESTIONS.length, QTIME = 15;
 const YES = ['Tam isabet.','Seni çözmüş.','Bir süs daha.','Ruh ikizi alarmı.','Kusursuz.'];
@@ -334,12 +334,12 @@ function home() {
   <section class="hero">
     ${treeSVG(14, true)}
     <h1>Seni en iyi <em>kim</em> tanıyor?</h1>
-    <p class="lead" style="margin-inline:auto">${NEED} komik soruyu kendi adına cevapla, ağacının linkini arkadaşlarına gönder. Doğru bildikleri her soru ağacına bir süs takar.</p>
+    <p class="lead" style="margin-inline:auto">${NEED} soruyu kendi adına cevapla, ağacının linkini arkadaşlarına gönder. Doğru bildikleri her soru ağacına bir süs takar.</p>
     <button class="primary cta" id="start">Ağacımı hazırla</button>
   </section>
   ${divider}
   <ol class="steps">
-    <li><b>1</b><span>“Kasada kartım çalışmadı, ben ne yaparım?” gibi ${NEED} soruyu kendin cevapla.</span></li>
+    <li><b>1</b><span>“En sevdiğim mevsim?” ya da “Kasada kartım çalışmadı, ne yaparım?” gibi ${NEED} soruyu kendin cevapla.</span></li>
     <li><b>2</b><span>Ağacının linkini WhatsApp’tan arkadaşlarına at.</span></li>
     <li><b>3</b><span>Kim seni daha iyi tanıyor, sıralamada gör. Onlar da kendi ağaçlarını yapsın.</span></li>
   </ol>
@@ -350,8 +350,8 @@ function home() {
 /* ---------- CREATE (wizard) ---------- */
 function create() {
   const alive = (() => { const my = nav; return () => my === nav; })();
-  const st = ls.get('nq_draft2', null) || { name: '', ans: {}, notes: {}, step: 0 };
-  const save = () => ls.set('nq_draft2', st);
+  const st = ls.get('nq_draft3', null) || { name: '', ans: {}, notes: {}, step: 0 };
+  const save = () => ls.set('nq_draft3', st);
   const render = () => {
     window.scrollTo(0, 0);
     if (st.step === 0) {
@@ -411,7 +411,7 @@ function create() {
         const qs = QUESTIONS.map((_, i) => ({ q: i, a: st.ans[i], n: (st.notes[i] || '').trim().slice(0, 80) }));
         const { id, key } = await store.createQuiz({ name, qs });
         mineAdd({ id, name, key });
-        ls.del('nq_draft2');
+        ls.del('nq_draft3');
         fanfare(); go(id);
       } catch (err) { console.error(err); toast('Oluşturulamadı, tekrar dene'); btn.disabled = false; btn.textContent = 'Ağacımı oluştur'; }
     });
