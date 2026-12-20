@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noel ağacı quizi</title>
+<meta name="claude:search" content="Arkadaşlarının seni ne kadar tanıdığını ölçen, Noel ağacı temalı zarif bir quiz. Herkes aynı 20 komik senaryo sorusunu kendi adına cevaplar, linki paylaşır; arkadaşlar doğru bildikçe ağaca altın süsler takılır ve sıralama oluşur. Zümrüt yeşili ve altın tonlarında, telefona göre tasarlanmış bir oyun.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#061a15;--bg2:#0b2a22;--panel:#0e3128;--line:#2a4a3f;--gold:#d9b45f;--gold2:#f1d89a;--ivory:#f4efe3;--mute:#a9bdb4;--wine:#8e1b2c;--ok:#7fcf9f;--bad:#e07a7a;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 50% 0%,#174a3b 0,transparent 70%),radial-gradient(60% 40% at 50% 100%,#0d2f26 0,transparent 80%),var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ivory);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0 0 .35em;letter-spacing:-.01em}
+h1{font-size:clamp(40px,9vw,58px)}h2{font-size:clamp(30px,7vw,40px)}h3{font-size:24px}
+h1 em,h2 em{color:var(--gold);font-style:italic}
+p{margin:.3em 0 1em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:700;transition:background .2s,border-color .2s,transform .1s}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1606;border:0;font-size:17px;padding:14px 28px;box-shadow:0 8px 30px #d9b45f33}
+.ghost{border-color:#d9b45f66;color:var(--gold2)}
+.link{border:0;padding:6px 0;min-height:44px;color:var(--mute);font-weight:600;text-decoration:underline;text-underline-offset:4px;border-radius:0}
+button:disabled{opacity:.4;cursor:not-allowed}
+input{width:100%;background:#071f19;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:17px}
+input::placeholder{color:#6f8a80}
+a{color:var(--gold2)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:12px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 0 10px;border-bottom:1px solid #d9b45f33;margin-bottom:18px}
+.brand{font-family:var(--serif);font-style:italic;font-size:24px;font-weight:600;color:var(--gold2);border:0;padding:0;display:flex;gap:8px;align-items:center}
+.brand svg{width:18px;height:18px}
+.icon{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-color:#d9b45f44;color:var(--gold2)}
+.icon svg{width:18px;height:18px}
+.demo{font-size:13px;color:var(--mute);border:1px dashed #d9b45f55;border-radius:12px;padding:8px 12px;margin:0 0 14px}
+.panel{background:linear-gradient(180deg,#10382ecc,#0b2a22cc);border:1px solid #d9b45f2e;border-radius:24px;padding:22px 20px;margin:16px 0;box-shadow:0 20px 50px #0006}
+.center{text-align:center}.mute{color:var(--mute)}.small{font-size:14px;color:var(--mute)}
+.lead{font-size:17px;color:var(--mute);max-width:34em}
+.hero{text-align:center;padding-top:4px}
+.tree{width:100%;max-width:300px;display:block;margin:0 auto}
+.hero .tree{max-width:min(300px,62vw)}
+.tree .orn{transform-box:fill-box;transform-origin:50% 0;animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+.tree .lit{animation:tw 3s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(-14px) scale(.4);opacity:0}}
+@keyframes tw{50%{opacity:.35}}
+.divider{display:flex;align-items:center;gap:12px;color:var(--gold);margin:22px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9b45f88,transparent)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;text-align:left}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline}
+.steps b{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--gold);line-height:1;font-weight:500}
+.cta{margin-top:22px}
+.progress{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:12px}
+.hair{height:2px;background:#ffffff14;border-radius:2px;overflow:hidden;margin:8px 0 4px}
+.hair i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .4s}
+.who{margin:14px 0 0;color:var(--gold);font-family:var(--serif);font-style:italic;font-size:20px}
+.qtext{font-family:var(--serif);font-weight:600;font-size:clamp(28px,7.5vw,38px);line-height:1.12;margin:4px 0 18px}
+.answers{display:grid;gap:10px}
+.answers button{display:flex;gap:14px;align-items:center;text-align:left;border-radius:16px;padding:14px 16px;font-weight:600;font-size:17px;background:#0a241d;border-color:var(--line);min-height:58px}
+.answers button:hover:not(:disabled){border-color:#d9b45f99}
+.answers i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #d9b45f77;display:grid;place-items:center;font-family:var(--serif);font-size:18px;color:var(--gold2)}
+.answers button:disabled{opacity:.45;cursor:default}.answers .right,.answers .wrong{opacity:1!important}
+.answers .sel{border-color:var(--gold);background:#1b3a2b}
+.answers .sel i{background:var(--gold);color:#1d1606;border-color:var(--gold)}
+.answers .right{border-color:var(--ok);background:#173d2c}
+.answers .right i{background:var(--ok);color:#06210f;border-color:var(--ok)}
+.answers .wrong{border-color:var(--bad);background:#3a1a1c}
+.answers .wrong i{background:var(--bad);color:#2a0606;border-color:var(--bad)}
+.timer{height:2px;background:#ffffff14;overflow:hidden;border-radius:2px;margin-bottom:16px}
+.timer i{display:block;height:100%;background:var(--gold2);width:100%}
+.flash{font-family:var(--serif);font-style:italic;font-size:22px;min-height:1.5em;margin-top:14px;text-align:center}
+.quote{font-size:15px;text-align:center;color:var(--ivory);opacity:.9}
+.minitree .tree{max-width:118px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.share{display:grid;gap:10px}
+.share .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:400px){.share .row{grid-template-columns:minmax(0,1fr)}}
+.share input{font-size:16px;color:var(--gold2);text-align:center}
+.share a{display:grid;place-items:center;min-height:48px;border-radius:999px;border:1px solid #d9b45f66;text-decoration:none;font-weight:700}
+.big,.stats b,.rank,.steps b,.sc{font-variant-numeric:lining-nums tabular-nums}
+.rm{margin-left:10px;min-height:32px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--mute);border-color:#ffffff22}.rm.sure{color:#fff;background:#b8404c;border-color:#b8404c}
+.big{font-family:var(--serif);font-weight:600;font-size:clamp(84px,24vw,124px);line-height:.9;color:var(--gold2)}
+.verdict{font-family:var(--serif);font-style:italic;font-size:26px;margin:.2em 0 .6em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-top:1px solid #d9b45f33;border-bottom:1px solid #d9b45f33;padding:14px 0;margin:10px 0}
+.stats div+div{border-left:1px solid #d9b45f22}
+.stats b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ivory);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.stats span{font-size:13px;color:var(--mute)}
+.board{list-style:none;padding:0;margin:0}
+.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #ffffff10}
+.board li:last-child{border-bottom:0}
+.board li.me{background:#d9b45f14;border-radius:14px;padding-inline:10px}
+.rank{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--mute);border:1px solid var(--line)}
+.r1{background:radial-gradient(circle at 35% 30%,#fff1c4,#d9b45f 60%,#9b7a2e);color:#2a1d02;border:0}
+.r2{background:radial-gradient(circle at 35% 30%,#ffffff,#c9d1d6 60%,#8b979e);color:#1d2328;border:0}
+.r3{background:radial-gradient(circle at 35% 30%,#ffd9b8,#c98a55 60%,#8a5428);color:#2a1406;border:0}
+.board .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .sc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.board .sc small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.hl{display:grid;gap:10px;margin-top:12px}
+.hl div{border-left:2px solid var(--gold);padding:4px 0 4px 14px}
+.hl strong{font-family:var(--serif);font-size:21px;font-weight:600;display:block;line-height:1.2}
+.review{list-style:none;padding:0;margin:0;counter-reset:r}
+.review li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff10;font-size:15px}
+.review li::before{counter-increment:r;content:counter(r);font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.review b{display:block;color:var(--gold2);font-weight:700}
+.review button{min-height:44px;padding-left:8px!important;padding:2px 0;border:0;color:var(--mute);font-weight:600;font-size:14px;text-decoration:underline;border-radius:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ivory);color:#10241d;padding:10px 20px;border-radius:999px;font-weight:700;z-index:30;box-shadow:0 10px 30px #0008}
+.toast[hidden]{display:none}
+.notebox{margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <div class="top">
+    <button class="brand" id="home"><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="0,-11 3,-3.5 11,-3.4 4.8,1.6 7,10 0,5.3 -7,10 -4.8,1.6 -11,-3.4 -3,-3.5" fill="#d9b45f"/></svg>Noel Ağacı</button>
+    <button class="icon" id="snd" aria-label="Ses" title="Ses"></button>
+  </div>
+  <div id="demo" class="demo" hidden>Önizleme: veriler yalnızca bu cihazda tutuluyor.</div>
+  <div id="view"><p class="mute center">Yükleniyor…</p></div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* =============================================================
+   AYARLAR: Firebase projenin ayarlarını buraya yapıştır.
+   Boş kalırsa uygulama önizleme modunda çalışır (veriler
+   sadece o cihazda kalır, link paylaşımı çalışmaz).
+   ============================================================= */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDf7IUuXvZd-uB5qY1iQjutp1JE3rLv9AU",
+  authDomain: "noel-agaci-quiz.firebaseapp.com",
+  projectId: "noel-agaci-quiz",
+  appId: "1:632195817780:web:ac714c5bc4faa971c74561"
+};
+</script>
+
+<script>
+{
+const QUESTIONS = [
+ ["Kasada sıra bende, kartım çalışmadı.",["Kızarıp 5 kez denerim","\"Siz geçin\" deyip kaçarım","Annemi ararım","Bankayı arayıp kasada olay çıkarırım"]],
+ ["Gece 3'te mutfaktan tuhaf bir ses geldi.",["Terlikle silahlanıp giderim","Yorganı kafama çekerim","Evdekileri uyandırıp öne sürerim","\"Buzdolabıdır\" deyip uyurum"]],
+ ["\"Bu adam çok sinir\" mesajını yanlışlıkla o kişiye attım.",["Şehir değiştiririm","\"Hacklendim\" derim","\"Evet, sen\" diye sahiplenirim","\"Şaka şaka 😂\" ile kurtarırım"]],
+ ["Asansörde yabancıyla 10 dakika mahsur kaldım.",["Hayat hikâyemi anlatırım","Telefona gömülürüm","Panikle kapıyı yumruklarım","Stand-up şovuna çeviririm"]],
+ ["Düğünde halay başı bana verildi.",["Mendili sabaha kadar bırakmam","\"Bilmem\" deyip kaçarım","Ters yöne çekip halayı bozarım","Sadece kameraya oynarım"]],
+ ["Arkadaşım çok çirkin bir kıyafet alıp \"Nasıl?\" dedi.",["\"Harika\" diye yalan söylerim","\"Hiç olmamış\" derim","\"Rengi... ilginç\" derim","Aynısından ben de alırım"]],
+ ["Toplantıya/sınava 5 dk kala hiç hazırlanmadığımı fark ettim.",["Doğaçlama kralıyım","Hasta numarası","2x hızda YouTube","Çay koyarım, ne olacaksa olsun"]],
+ ["Uzaylılar beni dünya lideri seçti. İlk icraatım?",["Pazartesiyi yasaklarım","Herkese bedava döner","Onlarla uzaya kaçarım","Hemen story atarım"]],
+ ["Eski sevgilim beni düğününe çağırdı.",["En şık ben olurum","Gitmem","Gider büfeyi talan ederim","Yanıma \"sevgili\" kiralarım"]],
+ ["Piyango bana çıktı. İlk kime söylerim?",["Anneme","Kimseye","Gruba çığlıklı ses kaydı","Patronuma istifa mesajı"]],
+ ["Şarjım %1, son mesajı kime atarım?",["Anneme","Sevgilime/hoşlandığıma","Gruba \"ölüyorum\"","Yemek siparişi veririm"]],
+ ["Hesap ödeme anı geldi.",["Hepsini ben öderim","Kuruşu kuruşuna bölerim","Tam o an tuvalete giderim","\"Sonra atarım\" deyip asla atmam"]],
+ ["Karaokede mikrofon bana geldi.",["Arabesk, herkesi ağlatırım","Rap yaparım","Kaçarım","Konser bitmez, mikrofonu bırakmam"]],
+ ["Zombi kıyameti başladı, benim rolüm?",["Grubun lideri","İlk 5 dakikada giden","Marketi yağmalayan","Zombilerle anlaşma yapan"]],
+ ["Annem telefonumu karıştırıyor.",["Sorun yok, temizim","Atlayıp elinden alırım","\"Anne o şakaydı\" savunması","Şifreyi zaten 7 kez değiştirdim"]],
+ ["Doğum günümde sürpriz parti yapıldı.",["Ağlarım","Önceden anlamıştım, şaşırmış rolü yaparım","Utanıp kızarırım","Yüzümü pastaya gömerim"]],
+ ["Diyetin ilk günü arkadaşlar lahmacun söyledi.",["\"Bir tane\" deyip 4 yerim","İrade abidesiyim","Diyet yarın başlar","Hayır derim, gece gizlice yerim"]],
+ ["Kardeşim/ev arkadaşım son dilim pastamı yemiş.",["Sessiz intikam planlarım","Ev inler","Umursamam","Gruba ifşa ederim"]],
+ ["Kayınvalide/sevgilinin ailesiyle ilk yemek.",["Herkesi güldüren benim","Sessiz ve kibar","Gerginlikten bir şey dökerim","Bulaşıkları ben yıkarım, puan toplarım"]],
+ ["Yılbaşında saat 00:00'da ben?",["Dilek tutuyorumdur","Sarılacak birini arıyorumdur","Çoktan uyumuşumdur","Havai fişeği çekerken anı kaçırıyorumdur"]]
+];
+const NEED = QUESTIONS.length, QTIME = 15;
+const YES = ['Tam isabet.','Seni çözmüş.','Bir süs daha.','Ruh ikizi alarmı.','Kusursuz.'];
+const NO = ['Hiç tanışıyor muyuz?','Kömür hak ettin.','Yanlış ama çok komik.','Bunu bilmeliydin…','Noel Baba üzüldü.'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view = $('#view');
+const VOW = 'aeıioöuü';
+const suffix = (n, map, buf) => { // Türkçe ek: Serkan'ın / Ayşe'nin, Serkan'ı / Ayşe'yi
+  const low = n.trim().toLocaleLowerCase('tr-TR').replace(/[âîû]/g, c => ({ 'â': 'a', 'î': 'i', 'û': 'u' }[c])).replace(/[^a-zçğıöşü]/g, ''), last = low.slice(-1);
+  const v = [...low].reverse().find(c => VOW.includes(c)) || 'e';
+  const k = 'aı'.includes(v) ? 0 : 'ei'.includes(v) ? 1 : 'ou'.includes(v) ? 2 : 3;
+  return n.trim() + "'" + (VOW.includes(last) ? buf : '') + map[k];
+};
+const gen = n => suffix(n, ['ın','in','un','ün'], 'n');
+const acc = n => suffix(n, ['ı','i','u','ü'], 'y');
+
+/* ---------- local storage ---------- */
+const mem = {};
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? (k in mem ? mem[k] : d) : JSON.parse(v); } catch { return k in mem ? mem[k] : d; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch {} }
+};
+const rid = (n = 12) => { // tahmin edilemez kimlik (reddetme örneklemesiyle eşit dağılım)
+  const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = '';
+  while (s.length < n) for (const x of crypto.getRandomValues(new Uint8Array(n * 2))) { if (x < 248 && s.length < n) s += a[x % 31]; }
+  return s;
+};
+
+/* ---------- storage: Firebase (canlı) or local preview ---------- */
+const cfg = window.FIREBASE_CONFIG || {};
+const useFb = !!(cfg.apiKey && cfg.projectId);
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('yüklenemedi: ' + src)); document.head.appendChild(s); });
+let fbReady = null, emuOn = false;
+function fb() {
+  return fbReady ??= (async () => {
+    const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    if (!window.firebase?.app) await loadScript(base + 'firebase-app-compat.js');
+    if (!window.firebase.auth) await loadScript(base + 'firebase-auth-compat.js');
+    if (!window.firebase.firestore) await loadScript(base + 'firebase-firestore-compat.js');
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+    const auth = app.auth(), db = app.firestore();
+    if (window.__EMU && !emuOn) { emuOn = true; auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); db.useEmulator('127.0.0.1', 8080); }
+    await new Promise(res => { const off = auth.onAuthStateChanged(() => { off(); res(); }); });
+    if (!auth.currentUser) await auth.signInAnonymously();
+    return { db, uid: auth.currentUser.uid };
+  })().catch(e => { fbReady = null; throw e; });
+}
+const quizRef = (db, id) => db.collection('quizzes').doc(id);
+const rows = snap => snap.docs.map(d => ({ id: d.id, ...d.data() }));
+const SEP = '\u0001';
+const pack = q => ({ name: q.name, a: q.qs.map(x => x.a), n: q.qs.map(x => (x.n || '').split(SEP).join('')).join(SEP) });
+const unpack = d => { if (!d || !Array.isArray(d.a)) return d; const n = typeof d.n === 'string' ? d.n.split(SEP) : []; return { ...d, qs: d.a.map((a, i) => ({ q: i, a, n: n[i] || '' })) }; };
+const progress = r => ({ ok: r.ok, pts: r.pts, ms: r.ms, marks: r.marks.slice(), started: r.marks.length < NEED });
+const store = useFb ? {
+  async uid() { return (await fb()).uid; },
+  async createQuiz(q) {
+    const { db, uid } = await fb(), id = rid(), key = rid(20);
+    await quizRef(db, id).set({ ...pack(q), ownerUid: uid, createdAt: Date.now() });
+    await quizRef(db, id).collection('keys').doc(key).set({ at: Date.now() });
+    return { id, key };
+  },
+  async claim(id, key) { const { db, uid } = await fb(); await quizRef(db, id).collection('owners').doc(uid).set({ key }); },
+  async getQuiz(id) { const { db } = await fb(); const s = await quizRef(db, id).get(); return s.exists ? unpack(s.data()) : null; },
+  async isOwner(id, quiz) {
+    const { db, uid } = await fb(); if (quiz.ownerUid === uid) return true;
+    const s = await quizRef(db, id).collection('owners').doc(uid).get(); return s.exists;
+  },
+  async myResult(id) { const { db, uid } = await fb(); const s = await quizRef(db, id).collection('results').doc(uid).get(); return s.exists ? { id: s.id, ...s.data() } : null; },
+  async startResult(id, name) { const { db, uid } = await fb(); await quizRef(db, id).collection('results').doc(uid).set({ name, started: true, ok: 0, pts: 0, ms: 0, marks: [], at: Date.now() }); return uid; },
+  async saveProgress(id, r) { const { db, uid } = await fb(); await quizRef(db, id).collection('results').doc(uid).update(progress(r)); },
+  watchResults(id, cb, err) { let off = () => {}, dead = false; fb().then(({ db }) => { if (!dead) off = quizRef(db, id).collection('results').orderBy('pts', 'desc').limit(300).onSnapshot(s => cb(rows(s)), err); }, err); return () => { dead = true; off(); }; },
+  async removeResult(id, rk) { const { db } = await fb(); await quizRef(db, id).collection('results').doc(rk).delete(); },
+  async deleteQuiz(id) { const { db } = await fb(); const s = await quizRef(db, id).collection('results').get(); await Promise.all(s.docs.map(d => d.ref.delete())); await quizRef(db, id).delete(); }
+} : {
+  async uid() { let u = ls.get('nq_uid', null); if (!u) { u = rid(); ls.set('nq_uid', u); } return u; },
+  async createQuiz(q) { const id = rid(), key = rid(20); ls.set('nq_quiz_' + id, { name: q.name, qs: q.qs, ownerUid: await this.uid(), createdAt: Date.now() }); return { id, key }; },
+  async claim() {},
+  async getQuiz(id) { return ls.get('nq_quiz_' + id, null); },
+  async isOwner(id, quiz) { return quiz.ownerUid === await this.uid(); },
+  async myResult() { return null; },
+  async startResult(id, name) { const k = rid(); const all = ls.get('nq_res_' + id, []); all.push({ id: k, name, started: true, ok: 0, pts: 0, ms: 0, marks: [], at: Date.now() }); ls.set('nq_res_' + id, all); return k; },
+  async saveProgress(id, r) { const all = ls.get('nq_res_' + id, []), x = all.find(d => d.id === r.id); if (x) Object.assign(x, progress(r)); ls.set('nq_res_' + id, all); },
+  watchResults(id, cb) { cb(ls.get('nq_res_' + id, [])); return () => {}; },
+  async removeResult(id, rk) { ls.set('nq_res_' + id, ls.get('nq_res_' + id, []).filter(d => d.id !== rk)); },
+  async deleteQuiz(id) { ls.del('nq_quiz_' + id); ls.del('nq_res_' + id); }
+};
+/* every screen change bumps nav; pending timers and awaits of an older screen check alive() and stop */
+let unwatch = () => {}, nav = 0;
+function newView() { nav++; unwatch(); unwatch = () => {}; const my = nav; return () => my === nav; }
+if (!useFb) $('#demo').hidden = false;
+
+/* ---------- sound ---------- */
+let soundOn = ls.get('nq_sound', true), actx;
+const sndBtn = $('#snd');
+const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const paintSnd = () => { sndBtn.innerHTML = soundOn ? ICON_ON : ICON_OFF; sndBtn.setAttribute('aria-pressed', soundOn); };
+paintSnd();
+sndBtn.addEventListener('click', () => { soundOn = !soundOn; ls.set('nq_sound', soundOn); paintSnd(); if (soundOn) bell(); });
+function tone(f, t0, dur, type = 'sine', vol = .14) {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+  const t = actx.currentTime + t0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.start(t); o.stop(t + dur);
+}
+function ac() { if (!soundOn) return false; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return true; } catch { return false; } }
+function bell() { if (!ac()) return; [1318, 1760, 2093].forEach((f, i) => { tone(f, i * .08, 1.1); tone(f * 2.01, i * .08, .5, 'sine', .03); }); }
+function buzz() { if (!ac()) return; tone(220, 0, .35, 'sine', .12); tone(185, .14, .4, 'sine', .1); }
+function fanfare() { if (!ac()) return; [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .13, .9, 'sine', .12)); }
+
+/* ---------- snow ---------- */
+(() => {
+  const c = $('#snow'), x = c.getContext('2d'); let W, H, fl = [];
+  let lastW = 0;
+  const size = () => { if (innerWidth === lastW) { H = c.height = innerHeight; return; } lastW = innerWidth; W = c.width = innerWidth; H = c.height = innerHeight; fl = Array.from({ length: Math.min(70, W / 10) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, s: Math.random() * .35 + .15, d: Math.random() * 6, a: Math.random() * .5 + .25 })); };
+  size(); addEventListener('resize', size);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const loop = t => { x.clearRect(0, 0, W, H); for (const f of fl) { f.y += f.s; f.x += Math.sin(t / 2000 + f.d) * .2; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } x.globalAlpha = f.a; x.fillStyle = '#fff'; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- tree ---------- */
+const SLOTS = [[127,126],[150,116],[173,126],[113,170],[138,164],[162,164],[187,170],[112,206],[150,200],[188,206],[98,250],[124,244],[150,240],[176,244],[202,250],[82,288],[116,283],[150,281],[184,283],[218,288]];
+const ORN = ['gG', 'gW', 'gR'];
+let tid = 0;
+function treeSVG(filled = 0, star = false, fresh = -1) {
+  const u = 't' + (tid++);
+  const dots = SLOTS.map(([x, y], i) => i < filled
+    ? `<g class="${i === fresh ? 'orn' : ''}"><line x1="${x}" y1="${y - 13}" x2="${x}" y2="${y - 7}" stroke="#d9b45f" stroke-width=".8" opacity=".7"/><circle cx="${x}" cy="${y}" r="7.5" fill="url(#${u}${ORN[i % 3]})"/><circle cx="${x - 2.4}" cy="${y - 2.6}" r="1.8" fill="#fff" opacity=".75"/></g>`
+    : `<circle cx="${x}" cy="${y}" r="1.6" fill="#d9b45f" opacity=".35"/>`).join('');
+  const lights = [[104,148],[196,148],[86,226],[214,226],[66,270],[234,270],[150,226],[150,296]].map(([x, y], i) => `<circle class="lit" style="animation-delay:${i * .41}s" cx="${x}" cy="${y}" r="1.8" fill="#fff4cc"/>`).join('');
+  const grad = (id, a, b) => `<radialGradient id="${u}${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  return `<svg class="tree" viewBox="0 0 300 350" role="img" aria-label="${filled} süslü Noel ağacı${star ? ', tepesinde yıldız' : ''}">
+  <defs>
+    <linearGradient id="${u}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c7a5f"/><stop offset="1" stop-color="#0f3d30"/></linearGradient>
+    <linearGradient id="${u}s" x1="0" x2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".22"/></linearGradient>
+    ${grad('gG', '#fff2c6', '#b18a35')}${grad('gW', '#ffffff', '#cbbfa6')}${grad('gR', '#e46a7a', '#6e1020')}
+    <radialGradient id="${u}h" r=".5"><stop offset="0" stop-color="#f1d89a" stop-opacity=".55"/><stop offset="1" stop-color="#f1d89a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="326" rx="104" ry="9" fill="none" stroke="#d9b45f" stroke-opacity=".25"/>
+  <ellipse cx="150" cy="326" rx="70" ry="5" fill="#000" opacity=".35"/>
+  <rect x="139" y="298" width="22" height="28" rx="2" fill="#3a2a1c"/>
+  ${[[150, 168, 44, 305, 256], [150, 96, 64, 222, 236], [150, 44, 94, 146, 206]].map(([cx, ty, lx, by, rx]) => `<path d="M${cx} ${ty} L${rx} ${by} Q${cx} ${by + 14} ${lx} ${by} Z" fill="url(#${u}t)"/><path d="M${cx} ${ty} L${rx} ${by} Q${cx} ${by + 14} ${lx} ${by} Z" fill="url(#${u}s)"/>`).join('')}
+  <g fill="none" stroke="#d9b45f" stroke-width="1.1" stroke-opacity=".75">
+    <path d="M110 120 Q150 140 190 120"/><path d="M86 188 Q150 214 214 188"/><path d="M70 262 Q150 292 230 262"/>
+  </g>
+  ${lights}${dots}
+  <g transform="translate(150 36)">${star
+    ? `<circle r="34" fill="url(#${u}h)" class="lit"/><polygon points="0,-20 5.8,-6.4 20,-6.2 8.8,2.8 12.6,18 0,9.6 -12.6,18 -8.8,2.8 -20,-6.2 -5.8,-6.4" fill="url(#${u}gG)" stroke="#fff2c6" stroke-width=".8"/>`
+    : `<polygon points="0,-16 4.6,-5 16,-5 7,2.3 10,14.5 0,7.7 -10,14.5 -7,2.3 -16,-5 -4.6,-5" fill="none" stroke="#d9b45f" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 3"/>`}</g>
+  </svg>`;
+}
+
+/* ---------- helpers ---------- */
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Link kopyalandı'); } catch { toast('Kopyalanamadı, linki elle seç'); } }
+const linkFor = id => location.href.split('#')[0].split('?')[0] + '#' + id;
+const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
+$('#home').addEventListener('click', () => go(''));
+const star = '<svg width="14" height="14" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="0,-11 3,-3.5 11,-3.4 4.8,1.6 7,10 0,5.3 -7,10 -4.8,1.6 -11,-3.4 -3,-3.5" fill="currentColor"/></svg>';
+const divider = `<div class="divider">${star}</div>`;
+const answersHTML = (o, cls = () => '') => `<div class="answers">${o.map((t, j) => `<button data-a="${j}" class="${cls(j)}"><i>${'ABCD'[j]}</i><span>${esc(t)}</span></button>`).join('')}</div>`;
+
+/* ---------- HOME ---------- */
+function home() {
+  const mine = ls.get('nq_mine', []);
+  view.innerHTML = `
+  <section class="hero">
+    ${treeSVG(14, true)}
+    <h1>Seni en iyi <em>kim</em> tanıyor?</h1>
+    <p class="lead" style="margin-inline:auto">${NEED} komik soruyu kendi adına cevapla, ağacının linkini arkadaşlarına gönder. Doğru bildikleri her soru ağacına bir süs takar.</p>
+    <button class="primary cta" id="start">Ağacımı hazırla</button>
+  </section>
+  ${divider}
+  <ol class="steps">
+    <li><b>1</b><span>“Kasada kartım çalışmadı, ben ne yaparım?” gibi ${NEED} soruyu kendin cevapla.</span></li>
+    <li><b>2</b><span>Ağacının linkini WhatsApp’tan arkadaşlarına at.</span></li>
+    <li><b>3</b><span>Kim seni daha iyi tanıyor, sıralamada gör. Onlar da kendi ağaçlarını yapsın.</span></li>
+  </ol>
+  ${mine.length ? `<div class="panel"><h3>Ağaçların</h3>${mine.map(m => `<p style="margin:.4em 0"><a href="#${esc(m.id)}">${esc(gen(m.name))} ağacı</a> <span class="small">· sıralamayı gör</span></p>`).join('')}</div>` : ''}`;
+  $('#start').addEventListener('click', () => go('yeni'));
+}
+
+/* ---------- CREATE (wizard) ---------- */
+function create() {
+  const alive = (() => { const my = nav; return () => my === nav; })();
+  const st = ls.get('nq_draft2', null) || { name: '', ans: {}, notes: {}, step: 0 };
+  const save = () => ls.set('nq_draft2', st);
+  const render = () => {
+    window.scrollTo(0, 0);
+    if (st.step === 0) {
+      view.innerHTML = `<section class="hero">${treeSVG(0)}
+        <h2>Önce <em>adın</em></h2>
+        <p class="lead" style="margin-inline:auto">Arkadaşların quizde bu adı görecek. Sonra ${NEED} soruyu tek tek, gerçekten nasıl biriysen öyle cevapla.</p>
+        <input id="nm" maxlength="24" placeholder="Örn. Serkan" value="${esc(st.name)}" autocomplete="given-name" style="text-align:center">
+        <button class="primary cta" id="next">Sorulara geç</button></section>`;
+      const nm = $('#nm');
+      nm.addEventListener('input', () => { st.name = nm.value; save(); });
+      const next = () => { if (!st.name.trim()) { toast('Önce adını yaz'); nm.focus(); return; } st.step = 1; save(); render(); };
+      $('#next').addEventListener('click', next);
+      nm.addEventListener('keydown', e => { if (e.key === 'Enter') next(); });
+      return;
+    }
+    if (st.step > NEED) return review();
+    const i = st.step - 1, [q, o] = QUESTIONS[i], done = Object.keys(st.ans).length;
+    const noteOpen = !!st.notes[i];
+    view.innerHTML = `
+      <div class="progress"><span>Soru ${i + 1} / ${NEED}</span><span>${done} cevaplandı</span></div>
+      <div class="hair"><i style="width:${(i) / NEED * 100}%"></i></div>
+      <p class="who">Sen olsan ne yaparsın?</p>
+      <p class="qtext">${esc(q)}</p>
+      ${answersHTML(o, j => st.ans[i] === j ? 'sel' : '')}
+      <div class="notebox">${noteOpen
+        ? `<input id="note" maxlength="80" placeholder="Kısa not: Aslında bir kere oldu, çünkü…" value="${esc(st.notes[i])}">`
+        : `<button class="link" id="addnote">+ Bu cevaba kısa not ekle</button>`}</div>
+      <div class="nav"><button class="link" id="back">← Geri</button>
+        <button class="primary" id="fwd" ${st.ans[i] == null ? 'disabled' : ''}>${i + 1 === NEED ? 'Bitir' : 'İleri'}</button></div>`;
+    const fwd = () => { if (st.ans[i] == null) return; st.step++; save(); render(); };
+    view.querySelector('.answers').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      st.ans[i] = +b.dataset.a; save();
+      view.querySelectorAll('.answers button').forEach(x => x.classList.toggle('sel', x === b));
+      $('#fwd').disabled = false;
+      if (!$('#note')) setTimeout(() => { if (alive() && st.step === i + 1) fwd(); }, 380);
+    });
+    $('#addnote')?.addEventListener('click', () => { const box = view.querySelector('.notebox'); box.innerHTML = `<input id="note" maxlength="80" placeholder="Kısa not: Aslında bir kere oldu, çünkü…">`; bindNote(); $('#note').focus(); });
+    const bindNote = () => $('#note')?.addEventListener('input', e => { st.notes[i] = e.target.value; save(); });
+    bindNote();
+    $('#back').addEventListener('click', () => { st.step--; save(); render(); });
+    $('#fwd').addEventListener('click', fwd);
+  };
+  const review = () => {
+    const missing = QUESTIONS.findIndex((_, i) => st.ans[i] == null);
+    view.innerHTML = `<section class="hero">${treeSVG(0, false)}
+      <h2>Ağacın <em>hazır</em></h2><p class="lead" style="margin-inline:auto">Cevaplarına son bir kez bak, sonra linkini oluştur.</p></section>
+      <div class="panel"><ol class="review">${QUESTIONS.map(([q, o], i) => `<li><div>${esc(q)}<b>${st.ans[i] == null ? '—' : esc(o[st.ans[i]])}</b>${st.notes[i] ? `<span class="small">“${esc(st.notes[i])}”</span>` : ''}</div><button data-edit="${i}">Değiştir</button></li>`).join('')}</ol></div>
+      <div class="nav"><button class="link" id="back">← Geri</button><button class="primary" id="make">Ağacımı oluştur</button></div>`;
+    view.querySelector('.review').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) { st.step = +b.dataset.edit + 1; save(); render(); } });
+    $('#back').addEventListener('click', () => { st.step = NEED; save(); render(); });
+    $('#make').addEventListener('click', async () => {
+      if (missing >= 0) { st.step = missing + 1; save(); render(); toast('Bu soru boş kaldı'); return; }
+      const btn = $('#make'); btn.disabled = true; btn.textContent = 'Oluşturuluyor…';
+      try {
+        const name = st.name.trim().slice(0, 24);
+        const qs = QUESTIONS.map((_, i) => ({ q: i, a: st.ans[i], n: (st.notes[i] || '').trim().slice(0, 80) }));
+        const { id, key } = await store.createQuiz({ name, qs });
+        mineAdd({ id, name, key });
+        ls.del('nq_draft2');
+        fanfare(); go(id);
+      } catch (err) { console.error(err); toast('Oluşturulamadı, tekrar dene'); btn.disabled = false; btn.textContent = 'Ağacımı oluştur'; }
+    });
+  };
+  render();
+}
+
+/* ---------- QUIZ page ---------- */
+const validQuiz = q => q && typeof q.name === 'string' && Array.isArray(q.qs) && q.qs.length === NEED && q.qs.every(x => x && QUESTIONS[x.q] && x.a >= 0 && x.a <= 3);
+const mineAdd = m => { const all = ls.get('nq_mine', []).filter(x => x.id !== m.id); all.unshift(m); ls.set('nq_mine', all.slice(0, 20)); };
+async function quizPage(id, key) {
+  const alive = newView();
+  view.innerHTML = `<p class="mute center">Ağaç yükleniyor…</p>`;
+  let quiz, failed = false;
+  try { quiz = await store.getQuiz(id); } catch (e) { console.error(e); failed = true; }
+  if (!alive()) return;
+  if (failed) { view.innerHTML = `<section class="hero">${treeSVG(0)}<h2>Bağlantı kurulamadı</h2><p class="lead" style="margin-inline:auto">İnternet bağlantını kontrol edip tekrar dene.</p><button class="primary" id="again">Tekrar dene</button></section>`; $('#again').addEventListener('click', () => quizPage(id, key)); return; }
+  if (!validQuiz(quiz)) { view.innerHTML = `<section class="hero">${treeSVG(0)}<h2>Bu ağaç bulunamadı</h2><p class="lead" style="margin-inline:auto">Link eksik ya da yanlış olabilir, ya da ağaç silinmiş.</p><button class="primary" id="mk">Kendi ağacını yap</button></section>`; $('#mk').addEventListener('click', () => go('yeni')); return; }
+  let owner = false, played = null;
+  try {
+    if (key) { await store.claim(id, key); mineAdd({ id, name: quiz.name, key }); }
+    owner = await store.isOwner(id, quiz);
+    if (!owner) played = await store.myResult(id);
+  } catch (e) { console.error(e); if (key) toast('Yönetici linki geçersiz'); }
+  if (!alive()) return;
+  if (key) { history.replaceState(null, '', '#' + id); }
+  if (owner) return ownerView(id, quiz);
+  if (played && played.started === false) return resultView(id, quiz, played);
+  intro(id, quiz, false, played);
+}
+
+const sortBoard = res => res.filter(r => r && typeof r.pts === 'number' && r.started !== true).sort((a, b) => b.pts - a.pts || a.ms - b.ms || a.at - b.at);
+function watchBoard(id, cb) {
+  unwatch();
+  unwatch = store.watchResults(id, res => cb(sortBoard(res)), e => { console.error(e); const bd = $('#bd'); if (bd) bd.innerHTML = '<p class="mute">Sıralama yüklenemedi. Sayfayı yenile.</p>'; });
+}
+function boardHTML(res, meId, ownerMode = false) {
+  if (!res.length) return `<p class="mute">Henüz kimse bitirmedi. Linki paylaş, ilk süs gelsin.</p>`;
+  return `<ol class="board">${res.slice(0, 100).map((r, i) => `
+    <li class="${r.id === meId ? 'me' : ''}"><div class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</div>
+    <div class="nm">${esc(r.name)}${ownerMode ? `<button class="rm" data-rm="${esc(r.id)}" aria-label="${esc(r.name)} sıralamadan çıkar">Çıkar</button>` : ''}</div>
+    <div class="sc">%${Math.round(r.ok / NEED * 100)}<small>${r.ok}/${NEED} · ${r.pts} puan</small></div></li>`).join('')}</ol>`;
+}
+
+function ownerView(id, quiz) {
+  const alive = newView();
+  window.scrollTo(0, 0);
+  const url = linkFor(id), msg = `${gen(quiz.name)} Noel ağacı quizi! Beni ne kadar tanıyorsun? ${url}`;
+  const key = ls.get('nq_mine', []).find(m => m.id === id)?.key;
+  view.innerHTML = `<section class="hero">${treeSVG(0, false)}
+    <h2>${esc(gen(quiz.name))} <em>ağacı</em> hazır</h2>
+    <p class="lead" style="margin-inline:auto">Linki arkadaşlarına gönder. Doğru bildikleri her soru ağacını süsleyecek.</p></section>
+    <div class="share"><input id="lnk" readonly value="${esc(url)}" aria-label="Quiz linki">
+      <div class="row"><button class="primary" id="cp">Linki kopyala</button>
+      <a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp’ta paylaş</a></div></div>
+    ${divider}
+    <h3>Sıralama</h3><div id="bd"><p class="mute">Yükleniyor…</p></div>
+    <div id="sum"></div>
+    ${useFb && key ? `${divider}<div class="panel"><h3>Yönetici linkin</h3><p class="small">Ağacını başka bir telefondan ya da tarayıcıdan yönetmek için bu linki sakla. Kimseyle paylaşma; bu linki açan ağacı silebilir.</p><button class="ghost" id="cpk" style="width:100%">Yönetici linkini kopyala</button></div>` : ''}
+    <p class="center" style="margin-top:24px"><button class="ghost" id="test">${useFb ? 'Kendi quizini dene' : 'Arkadaş gibi oyna (önizleme)'}</button></p>
+    <div class="center" id="del"><button class="link" id="delask">Bu ağacı sil</button></div>`;
+  $('#cp').addEventListener('click', () => copy(url));
+  $('#cpk')?.addEventListener('click', () => copy(linkFor(id + '-' + key)));
+  $('#lnk').addEventListener('focus', e => e.target.select());
+  $('#test').addEventListener('click', () => intro(id, quiz, useFb));
+  $('#bd').addEventListener('click', async e => {
+    const b = e.target.closest('[data-rm]'); if (!b) return;
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Emin misin?'; return; }
+    b.disabled = true;
+    try { await store.removeResult(id, b.dataset.rm); if (!useFb) ownerView(id, quiz); } catch (err) { console.error(err); toast('Çıkarılamadı'); b.disabled = false; }
+  });
+  $('#del').addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.id === 'delask') { $('#del').innerHTML = `<div class="panel"><p><strong>Ağacın ve sıralaması kalıcı olarak silinsin mi?</strong><br><span class="small">Link de artık açılmaz. Bu geri alınamaz.</span></p><div class="share"><div class="row"><button class="ghost" id="delno">Vazgeç</button><button class="primary" id="delyes" style="background:#b8404c;color:#fff">Evet, sil</button></div></div></div>`; return; }
+    if (t.id === 'delno') { $('#del').innerHTML = '<button class="link" id="delask">Bu ağacı sil</button>'; return; }
+    if (t.id === 'delyes') {
+      t.disabled = true; t.textContent = 'Siliniyor…';
+      try { unwatch(); await store.deleteQuiz(id); ls.set('nq_mine', ls.get('nq_mine', []).filter(m => m.id !== id)); toast('Ağaç silindi'); go(''); }
+      catch (err) { console.error(err); toast('Silinemedi, tekrar dene'); t.disabled = false; t.textContent = 'Evet, sil'; }
+    }
+  });
+  const summary = res => {
+    const box = $('#sum'); if (!box) return;
+    if (!res.length) { box.innerHTML = ''; return; }
+    const per = quiz.qs.map(() => 0);
+    res.forEach(r => (r.marks || []).forEach((m, i) => { if (m === 1 && i < per.length) per[i]++; }));
+    const idx = per.map((c, i) => [c, i]);
+    const best = idx.reduce((a, b) => b[0] > a[0] ? b : a), worst = idx.reduce((a, b) => b[0] < a[0] ? b : a);
+    const avg = Math.round(res.reduce((s, r) => s + r.ok, 0) / res.length / NEED * 100);
+    const qt = i => esc(QUESTIONS[quiz.qs[i].q][0]);
+    box.innerHTML = `${divider}<h3>Özet</h3>
+      <div class="stats"><div><b>${res.length}</b><span>oynayan</span></div><div><b>%${avg}</b><span>ortalama</span></div><div><b>${esc(res[0].name)}</b><span>en iyi tanıyan</span></div></div>
+      <div class="hl"><div><span class="small">En çok bilinen · ${best[0]}/${res.length}</span><strong>${qt(best[1])}</strong></div>
+      <div><span class="small">${worst[0] ? 'En az bilinen' : 'Kimsenin bilemediği'} · ${worst[0]}/${res.length}</span><strong>${qt(worst[1])}</strong></div></div>`;
+  };
+  watchBoard(id, res => { if (!alive()) return; $('#bd').innerHTML = boardHTML(res, null, true); summary(res); });
+}
+
+function intro(id, quiz, test = false, resume = null) {
+  newView();
+  window.scrollTo(0, 0);
+  const left = resume ? NEED - (resume.marks || []).length : NEED;
+  view.innerHTML = `<section class="hero">${treeSVG(resume ? resume.ok : 0)}
+    <h1>${esc(acc(quiz.name))} ne kadar <em>tanıyorsun?</em></h1>
+    ${resume
+      ? `<p class="lead" style="margin-inline:auto">Yarıda kalmıştın. Kalan ${left} soruyla kaldığın yerden devam et.</p>
+         <button class="primary cta" id="go">Devam et</button>`
+      : `<p class="lead" style="margin-inline:auto">${NEED} soru, her biri ${QTIME} saniye. Doğru bildiğin her soru ağaca bir süs takar, hızlı olan ekstra puan alır. Hepsini bilen tepeye yıldızı takar.</p>
+         ${test ? '<p class="demo">Deneme: sonucun sıralamaya eklenmez.</p>' : ''}
+         <input id="pn" maxlength="24" placeholder="Adın" value="${esc(ls.get('nq_me', ''))}" autocomplete="given-name" style="text-align:center">
+         <button class="primary cta" id="go">Başla</button>
+         ${test ? '' : '<p class="small" style="margin-top:14px">Herkesin tek deneme hakkı var. Başladıktan sonra çıkarsan kaldığın yerden devam edersin.</p>'}`}
+  </section>`;
+  const go_ = $('#go');
+  const start = async () => {
+    if (resume) { ac(); return play(id, quiz, resume.name, false, resume); }
+    const name = $('#pn').value.trim().slice(0, 24); if (!name) { toast('Önce adını yaz'); $('#pn').focus(); return; }
+    ls.set('nq_me', name); ac();
+    if (test) return play(id, quiz, name, true);
+    go_.disabled = true; go_.textContent = 'Hazırlanıyor…';
+    try { const rk = await store.startResult(id, name); play(id, quiz, name, false, { id: rk, name, ok: 0, pts: 0, ms: 0, marks: [] }); }
+    catch (e) {
+      console.error(e);
+      const prev = await store.myResult(id).catch(() => null);
+      if (prev) return prev.started === false ? resultView(id, quiz, prev) : intro(id, quiz, false, prev);
+      toast('Başlatılamadı, bağlantını kontrol et'); go_.disabled = false; go_.textContent = 'Başla';
+    }
+  };
+  go_.addEventListener('click', start);
+  $('#pn')?.addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
+}
+
+function play(id, quiz, name, test, saved = null) {
+  const alive = newView();
+  const st = saved ? { id: saved.id, ok: saved.ok | 0, pts: saved.pts | 0, ms: saved.ms | 0, marks: (saved.marks || []).slice() } : { id: 'test', ok: 0, pts: 0, ms: 0, marks: [] };
+  st.i = st.marks.length;
+  let t0, timer, locked, saving = Promise.resolve(), savedN = st.marks.length;
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(() => { if (alive()) fn(); }, ms); };
+  const step = () => {
+    if (!alive()) return;
+    window.scrollTo(0, 0);
+    const item = quiz.qs[st.i], [q, o] = QUESTIONS[item.q];
+    locked = false;
+    view.innerHTML = `<div class="progress"><span>Soru ${st.i + 1} / ${NEED}</span><span id="pts">${st.pts} puan</span></div>
+      <div class="hair"><i style="width:${st.i / NEED * 100}%"></i></div>
+      <div class="minitree">${treeSVG(st.ok)}</div>
+      <p class="who center" style="margin-top:4px">Bu durumda ${esc(quiz.name)} ne yapar?</p>
+      <p class="qtext center">${esc(q)}</p>
+      <div class="timer"><i id="tm"></i></div>
+      ${answersHTML(o)}
+      <div class="flash" id="fl" aria-live="polite"></div>`;
+    const tm = $('#tm'); t0 = performance.now();
+    tm.style.transition = 'none'; tm.style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { tm.style.transition = `width ${QTIME}s linear`; tm.style.width = '0%'; }));
+    later(() => answer(-1), QTIME * 1000);
+    view.querySelector('.answers').addEventListener('click', e => { const b = e.target.closest('button'); if (b) answer(+b.dataset.a); });
+  };
+  const answer = a => {
+    if (locked || !alive()) return; locked = true; clearTimeout(timer);
+    const item = quiz.qs[st.i], el = Math.min(performance.now() - t0, QTIME * 1000), right = a === item.a;
+    st.ms += Math.round(el);
+    if (right) { const bonus = Math.max(0, Math.round(50 * (1 - el / (QTIME * 1000)))); st.ok++; st.pts += 100 + bonus; st.bonus = bonus; }
+    st.marks.push(right ? 1 : 0);
+    if (!test) { const snap = { ...st, marks: st.marks.slice() }; saving = saving.then(() => store.saveProgress(id, snap)).then(() => { savedN = Math.max(savedN, snap.marks.length); }, e => { console.error(e); }); }
+    const tm = $('#tm'); tm.style.transition = 'none'; tm.style.width = getComputedStyle(tm).width;
+    view.querySelectorAll('.answers button').forEach(b => { b.disabled = true; const j = +b.dataset.a; if (j === item.a) b.classList.add('right'); else if (j === a) b.classList.add('wrong'); });
+    const fl = $('#fl');
+    if (right) {
+      bell(); $('#pts').textContent = st.pts + ' puan';
+      fl.textContent = `${pick(YES)} +${100 + st.bonus}`; fl.style.color = 'var(--gold2)';
+      view.querySelector('.minitree').innerHTML = treeSVG(st.ok, false, st.ok - 1);
+    } else { buzz(); fl.textContent = a < 0 ? 'Süre doldu. Donup kaldın galiba.' : pick(NO); fl.style.color = 'var(--bad)'; }
+    if (item.n) { const n = document.createElement('p'); n.className = 'quote'; n.textContent = `${quiz.name}: “${item.n}”`; fl.after(n); }
+    later(() => { st.i++; st.i < NEED ? step() : finish(); }, item.n ? 2600 : 1400);
+  };
+  const finish = async () => {
+    if (!alive()) return;
+    view.innerHTML = `<p class="mute center">Sonuç kaydediliyor…</p>`;
+    const r = { id: st.id, name, ok: st.ok, pts: st.pts, ms: st.ms, marks: st.marks, started: false };
+    if (!test) {
+      await saving;
+      try { if (savedN < NEED) await store.saveProgress(id, r); }
+      catch (e) {
+        console.error(e);
+        const prev = await store.myResult(id).catch(() => null);
+        if (!alive()) return;
+        if (prev && prev.started === false) return resultView(id, quiz, prev);
+        view.innerHTML = `<section class="hero"><h2>Sonuç kaydedilemedi</h2><p class="lead" style="margin-inline:auto">Bağlantını kontrol edip tekrar dene.</p><button class="primary" id="retry">Tekrar kaydet</button></section>`;
+        $('#retry').addEventListener('click', finish); return;
+      }
+    }
+    if (!alive()) return;
+    if (st.ok === NEED) fanfare();
+    resultView(id, quiz, r, test);
+  };
+  if (st.i >= NEED) finish(); else step();
+}
+
+function resultView(id, quiz, me, test = false) {
+  const alive = newView();
+  window.scrollTo(0, 0);
+  const pct = Math.round(me.ok / NEED * 100);
+  const line = pct >= 90 ? 'Resmen ruh ikizisiniz.' : pct >= 70 ? 'Gerçek bir dostsun.' : pct >= 50 ? 'Fena değil, biraz daha sohbet lazım.' : pct >= 25 ? 'Daha çok vakit geçirmelisiniz.' : 'Hiç tanışıyor muyuz?';
+  view.innerHTML = `<section class="hero">
+    ${treeSVG(me.ok, me.ok === NEED)}
+    <p class="mute" style="margin:6px 0 0">${esc(acc(quiz.name))}</p>
+    <div class="big">%${pct}</div>
+    <p class="verdict">tanıyorsun. ${esc(line)}</p></section>
+    <div class="stats"><div><b>${me.ok}/${NEED}</b><span>doğru</span></div><div><b>${me.pts}</b><span>puan</span></div><div><b id="rk">…</b><span>sıra</span></div></div>
+    <div class="panel center"><h2>Şimdi <em>sıra sende</em></h2><p class="mute">Kendi ağacını hazırla, bakalım seni kim daha iyi tanıyor.</p>
+      <button class="primary" id="mk">Kendi ağacımı yap</button></div>
+    <h3>${esc(gen(quiz.name))} sıralaması</h3><div id="bd"><p class="mute">Yükleniyor…</p></div>`;
+  $('#mk').addEventListener('click', () => go('yeni'));
+  watchBoard(id, res => {
+    if (!alive()) return;
+    $('#bd').innerHTML = boardHTML(res, me.id);
+    const rank = res.findIndex(r => r.id === me.id) + 1;
+    $('#rk').textContent = !test && rank ? rank + '.' : '–';
+  });
+}
+
+/* ---------- router ---------- */
+function route() {
+  clearTimeout(window.__nqT);
+  window.scrollTo(0, 0);
+  let h = '';
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; }
+  h = h || new URLSearchParams(location.search).get('q') || '';
+  if (!h) { newView(); return home(); }
+  if (h === 'yeni') { newView(); return create(); }
+  let m;
+  if ((m = h.match(/^([a-z0-9]{6,16})-([a-z0-9]{16,32})$/))) return quizPage(m[1], m[2]);
+  if (/^[a-z0-9]{4,16}$/.test(h)) return quizPage(h);
+  newView(); home();
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
